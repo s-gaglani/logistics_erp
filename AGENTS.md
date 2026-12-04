@@ -8,6 +8,7 @@ Confirmed stack: Django + Django REST Framework (authoritative backend), Next.js
 Proposed, not yet approved: PostGIS, Redis/Celery, Channels, Tailwind/shadcn, Motion, next-themes, TanStack Query, Zod, authentication mechanism, maps provider, hosting, tenancy implementation and the detailed ten-workspace scope. Verify versions and existing decisions before selecting dependencies. Never represent a proposal as an approved requirement.
 
 ## 2. Working agreement
+- Before writing or modifying any code, read `Production-Engineering-Instructions.md` and apply its production engineering standards. Treat the ERP as a daily operational system throughout implementation and verification.
 - Use `develop` for all development work and pushes. Never work on or push to `main`. The project remote is `https://github.com/s-gaglani/logistics_erp.git`.
 - Before editing, inspect repository structure, git status, relevant instructions, manifests, tests, existing patterns and approved documentation. Read the relevant product, architecture and decision files if present; report missing essential context rather than inventing it.
 - For nontrivial tasks, identify scope, affected modules, acceptance criteria, security risks and verification plan. Implement only the requested scope; planning requests do not authorize implementation.
@@ -92,6 +93,7 @@ Booking -> order confirmation -> shipment -> resource allocation -> pickup/dispa
 - Keep layouts persistent; use route-level loading/error boundaries. Lazy-load heavy maps and charts when appropriate. Do not assume browser GPS or background tracking is always available.
 
 ## 11. Design system, CSS and themes
+- Use a minimalist colour scheme suited to sustained daily use. Prefer neutral backgrounds and surfaces, restrained accents for actions and selection, and consistent status colours. Keep text, controls and focus indicators clearly distinguishable in both themes. Prioritize readability and accessible contrast when choosing muted colours.
 - Deliver a polished operational ERP, not a marketing landing page or generic dashboard template. Prioritize readability, density, hierarchy, task completion and consistent controls.
 - Use shared semantic tokens for background, surface, foreground, muted, border, primary, accent, focus, success, warning, destructive, chart and status colors. Proposed palette: blue/teal with slate neutrals. Validate actual foreground/background contrast; do not hardcode palette values in feature components.
 - Support light, dark and system preferences; persist theme and avoid initial incorrect-theme flashes. All tables, charts, maps, dialogs, forms, overlays and third-party components must work in both modes. Do not communicate status using color alone.
