@@ -13,6 +13,9 @@ INSTALLED_APPS = [
     "rest_framework",
     "apps.accounts",
     "apps.tenants",
+    "apps.customers",
+    "apps.fleet",
+    "apps.drivers",
 ]
 AUTH_USER_MODEL = "accounts.User"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

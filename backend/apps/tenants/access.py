@@ -4,6 +4,12 @@ from apps.tenants.models import Membership
 
 ROLE_PERMISSIONS = {
     "company_admin": {
+        "customers.read",
+        "customers.manage",
+        "vehicles.read",
+        "vehicles.manage",
+        "drivers.read",
+        "drivers.manage",
         "company.read",
         "company.update",
         "members.manage",
@@ -11,8 +17,22 @@ ROLE_PERMISSIONS = {
         "workspace.operations",
         "workspace.fleet",
     },
-    "dispatcher": {"company.read", "workspace.operations"},
-    "fleet_manager": {"company.read", "workspace.fleet"},
+    "dispatcher": {
+        "company.read",
+        "workspace.operations",
+        "customers.read",
+        "customers.manage",
+        "vehicles.read",
+        "drivers.read",
+    },
+    "fleet_manager": {
+        "company.read",
+        "workspace.fleet",
+        "vehicles.read",
+        "vehicles.manage",
+        "drivers.read",
+        "drivers.manage",
+    },
 }
 WORKSPACES = {
     "company": "Company administration",

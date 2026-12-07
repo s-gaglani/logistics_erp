@@ -5,6 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ApiError, api, mutate } from "../../lib/api";
 import styles from "./access.module.css";
 import { CompanyAdmin } from "../company/company-admin";
+import { DirectoryWorkspace } from "../directories/directory-workspace";
 
 type Membership = {
 	id: string;
@@ -256,6 +257,15 @@ function AccessSession({
 					{workspace?.id === "company" && active ? (
 						<CompanyAdmin
 							companyId={active.company.id}
+							onDirtyChange={onDirtyChange}
+						/>
+					) : workspace &&
+						active &&
+						(workspace.id === "operations" || workspace.id === "fleet") ? (
+						<DirectoryWorkspace
+							companyId={active.company.id}
+							workspace={workspace.id}
+							permissions={active.permissions}
 							onDirtyChange={onDirtyChange}
 						/>
 					) : workspace ? (

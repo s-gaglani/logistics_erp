@@ -71,7 +71,7 @@ See [the pilot scope](docs/product/PILOT.md), [foundation architecture](docs/tec
 
 GitHub Actions runs backend, migration, frontend and Playwright checks on develop pushes and pull requests. The browser fixture requires an isolated database named test_logistics_e2e and a generated E2E_PASSWORD environment variable shared between backend and frontend test processes.
 
-After migrating that test database, run uv run --locked python -m tests.seed_browser from backend. Start Django and Next.js against it, then run npm.cmd run test:e2e from frontend. Install Chromium with npx playwright install chromium, or set E2E_CHANNEL=chrome to use installed Chrome. The two browser cases exercise light/dark preferences, keyboard sign-in, narrow layouts, company switching, forbidden URLs and logout. Production cookies require HTTPS. DJANGO_DEBUG=1 enables local HTTP cookies.
+After migrating that test database, run uv run --locked python -m tests.seed_browser from backend. Start Django and Next.js against it, then run npm.cmd run test:e2e from frontend. Install Chromium with npx playwright install chromium, or set E2E_CHANNEL=chrome to use installed Chrome. The browser suite exercises light/dark preferences, keyboard sign-in, narrow layouts, company switching, forbidden URLs and logout. Production cookies require HTTPS. DJANGO_DEBUG=1 enables local HTTP cookies.
 
 ## Account operations
 
@@ -84,3 +84,9 @@ Review [the access contract](docs/technical/ACCESS.md) before deployment. Hostin
 Sign in as a company administrator and open Company administration. You can rename the company, add new users, assign roles and suspend or restore company access. New users receive an initial password set by the administrator. Existing usernames require operator-assisted enrollment until invitations are implemented. The last active administrator is protected against removal.
 
 Run the new migrations with uv run --locked python manage.py migrate before using these screens. See docs/technical/ACCESS.md for API permissions, concurrency behavior and audit details.
+
+## Operational directories
+
+Open Operations and dispatch for customers and fleet reference data, or Fleet for vehicles and drivers. Company administrators can manage all three directories; dispatchers manage customers, and fleet managers manage vehicles and drivers. Search, edit, archive and restore records from these screens. Driver records do not create sign-in accounts.
+
+Apply the three additive directory migrations before using this phase. No API keys or additional dependencies are required. See [the directory contract](docs/technical/DIRECTORIES.md) for permissions, fields, concurrency, limitations and recovery.

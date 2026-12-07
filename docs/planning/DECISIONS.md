@@ -23,3 +23,9 @@ See [the access contract](../technical/ACCESS.md) for implementation choices, en
 | --- | --- |
 | Pilot workflow | Confirm the trip and shipment relationship, allocation and exception rules, and minimum proof of delivery. |
 | External services | Evaluate free options only when maps, GPS, email or hosting are in scope. Review quotas, terms and data handling before choosing a provider. |
+
+## Operational directory implementation choices - 7 December 2026
+
+The next development increment adds company-scoped customer, vehicle and driver master records using the existing approved access architecture. Dispatchers manage customers and read fleet records; fleet managers manage vehicles/drivers; company administrators manage all three. Driver records are independent of login accounts.
+
+Identifiers are operator-assigned and unique within each company/directory, including archived records. Archive/restore replaces hard deletion. Version checks and the existing company lock protect edits. Contact values are excluded from audit metadata. These are directory implementation choices, not approval of dispatch, licensing, capacity or finance rules. See [the directory contract](../technical/DIRECTORIES.md).

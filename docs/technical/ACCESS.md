@@ -47,3 +47,7 @@ A company row lock serializes administrative writes. Authorization is checked ag
 Access events include the affected identifier and relevant before/after values. Additive migrations default existing record versions to zero and historical event changes to an empty object. Deploy migrations before the updated application. Use forward recovery for migration issues and preserve existing audit records.
 
 The UI warns about unsaved edits, disables duplicate submission and reports field validation and conflicts. Company switching and sign-out ask for confirmation when a form is dirty. Operational booking, branch management, existing-user invitations, self-service password changes and recovery remain later increments.
+
+## Operational directory permissions
+
+The existing roles now carry explicit customer, vehicle and driver read/manage permissions. See [DIRECTORIES.md](DIRECTORIES.md) for the permission matrix, company isolation and API contract. Workspace access itself remains insufficient authorization.

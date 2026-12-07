@@ -1,0 +1,107 @@
+.workspace {
+	margin-top: 1.5rem;
+	min-width: 0;
+}
+.navigation,
+.navigation nav,
+.actions,
+.filters {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+.navigation {
+	justify-content: space-between;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid var(--border);
+}
+.navigation button[aria-pressed="true"] {
+	color: var(--on-primary);
+	background: var(--primary);
+}
+.actions {
+	margin-block: 1rem;
+}
+.actions h2 {
+	flex: 1;
+	font-size: 1.25rem;
+	margin: 0;
+}
+.muted {
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+.error {
+	color: var(--danger);
+}
+.form {
+	padding: 1.25rem;
+	border: 1px solid var(--border);
+	border-radius: 0.5rem;
+	background: var(--surface);
+}
+.form h3 {
+	margin-top: 0;
+}
+.form fieldset {
+	border: 0;
+	padding: 0;
+	margin: 0;
+	min-width: 0;
+}
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: 1rem;
+}
+.workspace label {
+	display: block;
+	font-size: 0.875rem;
+}
+.workspace input:not([type="checkbox"]),
+.workspace select {
+	display: block;
+	width: 100%;
+	min-height: 2.75rem;
+	padding: 0.625rem;
+	margin-top: 0.375rem;
+	color: var(--foreground);
+	background: var(--surface);
+	border: 1px solid var(--control-border);
+	border-radius: 0.375rem;
+	font: inherit;
+}
+.workspace .checkbox {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1rem;
+}
+.filters {
+	align-items: end;
+	margin-block: 1.5rem;
+}
+.filters label:first-child {
+	flex: 1 1 16rem;
+}
+.tableWrap {
+	overflow-x: auto;
+}
+.workspace table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+	font-size: 0.875rem;
+}
+.workspace th,
+.workspace td {
+	padding: 0.75rem;
+	border-bottom: 1px solid var(--border);
+	overflow-wrap: anywhere;
+}
+.workspace caption {
+	color: var(--muted);
+	text-align: left;
+	padding-block: 0.5rem;
+}

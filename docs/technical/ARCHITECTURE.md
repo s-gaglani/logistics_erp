@@ -6,7 +6,7 @@ Django and Django REST Framework own business rules and API authorization. Next.
 
 GET /health/ checks PostgreSQL with SELECT 1, returning HTTP 200 when available and HTTP 503 on connection failure. Next.js forwards /api/ to Django using a server-configured origin. Authenticated responses bypass browser caches. See [the access contract](ACCESS.md).
 
-Business APIs will have a versioned contract, with `/api/v1/` as the proposed prefix. Define the OpenAPI, error and authorization conventions with the first business API.
+Business APIs use the versioned /api/v1/ prefix. Contracts are documented in OpenAPI, ACCESS.md and DIRECTORIES.md. The customer, fleet and driver modules own their records and expose explicit services; shared directory mechanics live in backend/common/directories/.
 
 ## UI foundation
 
