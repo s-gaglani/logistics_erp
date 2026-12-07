@@ -64,3 +64,39 @@ def sign_out(request):
     with transaction.atomic():
         AccessEvent.objects.create(actor=request.user, action="sign_out")
         logout(request)
+
+
+def create_account(username, password):
+    from django.contrib.auth.password_validation import validate_password
+    from django.core.exceptions import ValidationError as DjangoValidationError
+    from django.db import IntegrityError
+    from rest_framework.exceptions import ValidationError
+
+    from apps.accounts.models import User
+
+    user = User(username=username)
+    try:
+        user.full_clean(exclude=["password"])
+        validate_password(password, user)
+    except DjangoValidationError as error:
+        details = getattr(error, "message_dict", {"password": error.messages})
+        raise ValidationError(details) from error
+    try:
+        with transaction.atomic():
+            user.set_password(password)
+            user.save()
+    except IntegrityError as error:
+        raise ValidationError(
+            {"username": ["This username is unavailable."]}
+        ) from error
+    return user
+
+
+def record_access_event(actor, company_id, action, target_id, changes):
+    return AccessEvent.objects.create(
+        actor=actor,
+        company_id=company_id,
+        action=action,
+        target_id=target_id,
+        changes=changes,
+    )

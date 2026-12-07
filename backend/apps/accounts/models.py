@@ -18,4 +18,6 @@ class AccessEvent(models.Model):
     actor = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
     company_id = models.UUIDField(null=True)
     action = models.CharField(max_length=40)
+    target_id = models.UUIDField(null=True)
+    changes = models.JSONField(default=dict)
     occurred_at = models.DateTimeField(auto_now_add=True)

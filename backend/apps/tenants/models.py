@@ -9,6 +9,7 @@ class Company(models.Model):
     name = models.CharField(max_length=160)
     slug = models.SlugField(unique=True)
     is_active = models.BooleanField(default=True)
+    version = models.PositiveIntegerField(default=0)
 
 
 class Membership(models.Model):
@@ -16,6 +17,7 @@ class Membership(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     company = models.ForeignKey(Company, on_delete=models.CASCADE)
     is_active = models.BooleanField(default=True)
+    version = models.PositiveIntegerField(default=0)
 
     class Meta:
         constraints = [

@@ -166,6 +166,105 @@
           "name",
           "company"
         ]
+      },
+      "CompanyAdministration": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "version"
+        ]
+      },
+      "CompanyMember": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "username": {
+            "type": "string"
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "account_active": {
+            "type": "boolean"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "company_admin",
+                "dispatcher",
+                "fleet_manager"
+              ]
+            }
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "is_active",
+          "account_active",
+          "roles",
+          "version"
+        ]
+      },
+      "MemberPage": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "next": {
+            "type": "string",
+            "nullable": true
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyMember"
+            }
+          }
+        },
+        "required": [
+          "company_id",
+          "count",
+          "next",
+          "previous",
+          "results"
+        ]
       }
     }
   },
@@ -477,6 +576,328 @@
                 "operations",
                 "fleet"
               ]
+            }
+          }
+        ]
+      }
+    },
+    "/administration/company/": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyAdministration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation errors"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Company administrator permission or CSRF token required"
+          },
+          "404": {
+            "description": "Member or page unavailable in the current company"
+          },
+          "409": {
+            "description": "Company changed, record version changed, or last administrator would be removed"
+          }
+        }
+      },
+      "patch": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyAdministration"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation errors"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Company administrator permission or CSRF token required"
+          },
+          "404": {
+            "description": "Member or page unavailable in the current company"
+          },
+          "409": {
+            "description": "Company changed, record version changed, or last administrator would be removed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expected_company_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 160,
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "expected_company_id",
+                  "version",
+                  "name"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/administration/members/": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MemberPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation errors"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Company administrator permission or CSRF token required"
+          },
+          "404": {
+            "description": "Member or page unavailable in the current company"
+          },
+          "409": {
+            "description": "Company changed, record version changed, or last administrator would be removed"
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 150
+            }
+          }
+        ]
+      },
+      "post": {
+        "responses": {
+          "201": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyMember"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation errors"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Company administrator permission or CSRF token required"
+          },
+          "404": {
+            "description": "Member or page unavailable in the current company"
+          },
+          "409": {
+            "description": "Company changed, record version changed, or last administrator would be removed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expected_company_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "username": {
+                    "type": "string",
+                    "maxLength": 150
+                  },
+                  "password": {
+                    "type": "string",
+                    "writeOnly": true,
+                    "maxLength": 1024
+                  },
+                  "roles": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "company_admin",
+                        "dispatcher",
+                        "fleet_manager"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "expected_company_id",
+                  "username",
+                  "password",
+                  "roles"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/administration/members/{member_id}/": {
+      "patch": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyMember"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field validation errors"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Company administrator permission or CSRF token required"
+          },
+          "404": {
+            "description": "Member or page unavailable in the current company"
+          },
+          "409": {
+            "description": "Company changed, record version changed, or last administrator would be removed"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "expected_company_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "is_active": {
+                    "type": "boolean"
+                  },
+                  "roles": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "company_admin",
+                        "dispatcher",
+                        "fleet_manager"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "expected_company_id",
+                  "version",
+                  "is_active",
+                  "roles"
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "member_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
           }
         ]

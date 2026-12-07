@@ -5,6 +5,8 @@ from apps.tenants.models import Membership
 ROLE_PERMISSIONS = {
     "company_admin": {
         "company.read",
+        "company.update",
+        "members.manage",
         "workspace.company",
         "workspace.operations",
         "workspace.fleet",

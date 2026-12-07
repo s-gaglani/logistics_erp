@@ -30,6 +30,14 @@ def main():
             membership, _ = Membership.objects.get_or_create(user=user, company=company)
             RoleGrant.objects.get_or_create(membership=membership, role=role)
 
+        admin, _ = User.objects.get_or_create(username="browser-admin")
+        admin.set_password(password)
+        admin.save()
+        membership, _ = Membership.objects.get_or_create(
+            user=admin, company=Company.objects.get(slug="alpha")
+        )
+        RoleGrant.objects.get_or_create(membership=membership, role="company_admin")
+
 
 if __name__ == "__main__":
     main()

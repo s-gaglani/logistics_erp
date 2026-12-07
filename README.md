@@ -77,4 +77,10 @@ After migrating that test database, run uv run --locked python -m tests.seed_bro
 
 Run bootstrap_company once per new company and first administrator. It prompts for a validated password and creates the records atomically. The command reports duplicate usernames and company slugs. Password recovery is currently operator-assisted through Django's changepassword command. Schedule clear_access_expiry to clear expired login buckets and sessions.
 
-Review [the access contract](docs/technical/ACCESS.md) before deployment. Hosting, proxy client identity, automated recovery and account administration screens remain future work.
+Review [the access contract](docs/technical/ACCESS.md) before deployment. Hosting, proxy client identity, automated recovery and existing-account invitations remain future work.
+
+## Company administration
+
+Sign in as a company administrator and open Company administration. You can rename the company, add new users, assign roles and suspend or restore company access. New users receive an initial password set by the administrator. Existing usernames require operator-assisted enrollment until invitations are implemented. The last active administrator is protected against removal.
+
+Run the new migrations with uv run --locked python manage.py migrate before using these screens. See docs/technical/ACCESS.md for API permissions, concurrency behavior and audit details.
