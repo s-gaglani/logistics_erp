@@ -1,6 +1,6 @@
 # Logistics ERP
 
-The foundation runs locally with Django REST Framework, PostgreSQL and Next.js. The frontend displays live connectivity to the Django API and database. Local development uses no hosted services or API keys.
+The foundation runs locally with Django REST Framework, PostgreSQL and Next.js. The frontend provides sign-in, company selection and authorized workspace navigation. Local development uses no hosted services or API keys.
 
 ## Prerequisites
 
@@ -25,6 +25,9 @@ Set-Location backend
 uv sync --locked
 $env:DJANGO_SECRET_KEY = (uv run --locked python -c "import secrets; print(secrets.token_urlsafe(48))")
 $env:LOGISTICS_DB_PASSWORD = ([System.Net.NetworkCredential]::new('', (Read-Host 'Local database password' -AsSecureString))).Password
+$env:DJANGO_DEBUG = "1"
+uv run --locked python manage.py migrate
+uv run --locked python manage.py bootstrap_company --company "Your company" --slug your-company --username administrator
 uv run --locked python manage.py runserver 127.0.0.1:8000
 ```
 
@@ -44,12 +47,13 @@ Open http://127.0.0.1:3000. The server-side frontend uses `http://127.0.0.1:8000
 
 ## Checks
 
-Run the Django commands in `backend` with the same environment as the server. Django's health tests mock the database connection. The running site's health panel checks the live connection.
+Run the Django commands in `backend` with the same environment as the server. The access tests use a separate PostgreSQL test database. Use a dedicated test role with CREATEDB permission when running tests. Health failure tests mock connection errors.
 
 ```powershell
 uv run --locked ruff check .
 uv run --locked ruff format --check .
 uv run --locked python manage.py check
+uv run --locked python manage.py makemigrations --check --dry-run
 uv run --locked python manage.py test
 ```
 
@@ -62,3 +66,15 @@ npm.cmd run build
 ```
 
 See [the pilot scope](docs/product/PILOT.md), [foundation architecture](docs/technical/ARCHITECTURE.md), [decisions](docs/planning/DECISIONS.md), and [current status](docs/planning/CURRENT_STATUS.md).
+
+## Browser verification
+
+GitHub Actions runs backend, migration, frontend and Playwright checks on develop pushes and pull requests. The browser fixture requires an isolated database named test_logistics_e2e and a generated E2E_PASSWORD environment variable shared between backend and frontend test processes.
+
+After migrating that test database, run uv run --locked python -m tests.seed_browser from backend. Start Django and Next.js against it, then run npm.cmd run test:e2e from frontend. Install Chromium with npx playwright install chromium, or set E2E_CHANNEL=chrome to use installed Chrome. The two browser cases exercise light/dark preferences, keyboard sign-in, narrow layouts, company switching, forbidden URLs and logout. Production cookies require HTTPS. DJANGO_DEBUG=1 enables local HTTP cookies.
+
+## Account operations
+
+Run bootstrap_company once per new company and first administrator. It prompts for a validated password and creates the records atomically. The command reports duplicate usernames and company slugs. Password recovery is currently operator-assisted through Django's changepassword command. Schedule clear_access_expiry to clear expired login buckets and sessions.
+
+Review [the access contract](docs/technical/ACCESS.md) before deployment. Hosting, proxy client identity, automated recovery and account administration screens remain future work.

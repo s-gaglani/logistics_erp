@@ -1,0 +1,486 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Logistics ERP access API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "sessionid"
+      }
+    },
+    "schemas": {
+      "Session": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "object",
+            "properties": {
+              "username": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "username"
+            ]
+          },
+          "memberships": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "company": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name"
+                  ]
+                },
+                "roles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "company_admin",
+                      "dispatcher",
+                      "fleet_manager"
+                    ]
+                  }
+                },
+                "permissions": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "workspaces": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "company",
+                "roles",
+                "permissions",
+                "workspaces"
+              ]
+            }
+          },
+          "active_membership_id": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          }
+        },
+        "required": [
+          "user",
+          "memberships",
+          "active_membership_id"
+        ]
+      },
+      "Company": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "WorkspaceDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "company": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "company"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/auth/csrf/": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "csrf_token": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "csrf_token"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Field errors use field names as keys."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "CSRF failure or missing permission."
+          },
+          "404": {
+            "description": "Membership or workspace unavailable."
+          },
+          "429": {
+            "description": "Login attempt limit exceeded. Retry-After gives seconds."
+          }
+        },
+        "security": []
+      }
+    },
+    "/auth/login/": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Field errors use field names as keys."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "CSRF failure or missing permission."
+          },
+          "404": {
+            "description": "Membership or workspace unavailable."
+          },
+          "429": {
+            "description": "Login attempt limit exceeded. Retry-After gives seconds."
+          }
+        },
+        "security": [],
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Use the token returned by /auth/csrf/ and its accompanying cookie."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "maxLength": 150
+                  },
+                  "password": {
+                    "type": "string",
+                    "maxLength": 1024,
+                    "writeOnly": true
+                  }
+                },
+                "required": [
+                  "username",
+                  "password"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/session/": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Field errors use field names as keys."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "CSRF failure or missing permission."
+          },
+          "404": {
+            "description": "Membership or workspace unavailable."
+          },
+          "429": {
+            "description": "Login attempt limit exceeded. Retry-After gives seconds."
+          }
+        }
+      }
+    },
+    "/auth/logout/": {
+      "post": {
+        "responses": {
+          "204": {
+            "description": "Session ended"
+          },
+          "400": {
+            "description": "Invalid input. Field errors use field names as keys."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "CSRF failure or missing permission."
+          },
+          "404": {
+            "description": "Membership or workspace unavailable."
+          },
+          "429": {
+            "description": "Login attempt limit exceeded. Retry-After gives seconds."
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Use the token returned by /auth/csrf/ and its accompanying cookie."
+          }
+        ]
+      }
+    },
+    "/auth/company/": {
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Field errors use field names as keys."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "CSRF failure or missing permission."
+          },
+          "404": {
+            "description": "Membership or workspace unavailable."
+          },
+          "429": {
+            "description": "Login attempt limit exceeded. Retry-After gives seconds."
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Use the token returned by /auth/csrf/ and its accompanying cookie."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "membership_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "membership_id"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/company/": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Company"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Field errors use field names as keys."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "CSRF failure or missing permission."
+          },
+          "404": {
+            "description": "Membership or workspace unavailable."
+          },
+          "429": {
+            "description": "Login attempt limit exceeded. Retry-After gives seconds."
+          }
+        }
+      }
+    },
+    "/workspaces/{workspace}/": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkspaceDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. Field errors use field names as keys."
+          },
+          "401": {
+            "description": "Authentication required or credentials invalid."
+          },
+          "403": {
+            "description": "CSRF failure or missing permission."
+          },
+          "404": {
+            "description": "Membership or workspace unavailable."
+          },
+          "429": {
+            "description": "Login attempt limit exceeded. Retry-After gives seconds."
+          }
+        },
+        "parameters": [
+          {
+            "name": "workspace",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "company",
+                "operations",
+                "fleet"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -19,3 +19,7 @@ next-env.d.ts
 # Logs and local verification data
 *.log
 .local-checks/
+
+# Browser test output
+playwright-report/
+test-results/

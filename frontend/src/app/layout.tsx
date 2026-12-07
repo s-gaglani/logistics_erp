@@ -6,7 +6,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Logistics ERP",
-  description: "Logistics ERP development status",
+  description: "Company workspaces for logistics operations",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

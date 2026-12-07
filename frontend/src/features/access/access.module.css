@@ -1,0 +1,51 @@
+.signIn {
+  max-inline-size: 28rem;
+  margin: 4rem auto;
+  padding: 1.5rem;
+}
+.signIn h1 { margin: 0; letter-spacing: -0.025em; }
+.signIn p { color: var(--muted); line-height: 1.6; }
+.form { display: grid; gap: 0.625rem; margin-block: 1.75rem; }
+.form input, .companyPicker select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: 0.625rem;
+  color: var(--foreground);
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: 0.375rem;
+  font: inherit;
+}
+.form input { margin-bottom: 0.75rem; width: 100%; }
+.form label, .companyPicker { font-size: 0.875rem; font-weight: 600; }
+.form .primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.error, .signIn .error { color: var(--danger); }
+.help { font-size: 0.875rem; }
+.accountBar, .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.accountBar { color: var(--muted); font-size: 0.875rem; }
+.companyPicker { display: grid; gap: 0.5rem; max-width: 24rem; margin-bottom: 2rem; }
+.workspaces { display: grid; gap: 0.75rem; }
+.workspaceLink {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--foreground);
+  text-decoration: none;
+}
+.workspaceLink:hover { border-color: var(--focus); }
+.panel { padding: 1.25rem; margin-top: 1.5rem; border: 1px solid var(--border); border-radius: 0.5rem; background: var(--surface); }
+.panel h2 { margin: 0; font-size: 1rem; }

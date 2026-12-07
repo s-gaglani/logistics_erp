@@ -9,8 +9,9 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "lint": "biome lint --error-on-warnings src",
-    "typecheck": "next typegen && tsc --noEmit"
+    "lint": "biome lint --error-on-warnings src tests playwright.config.ts next.config.ts",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "next": "16.5.0",
@@ -22,6 +23,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "@playwright/test": "1.65.2"
   }
 }

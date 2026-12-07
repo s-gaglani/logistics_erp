@@ -9,6 +9,7 @@ from rest_framework.views import APIView
 
 @method_decorator(never_cache, name="dispatch")
 class DatabaseHealth(APIView):
+    authentication_classes = ()
     permission_classes = (AllowAny,)
 
     def get(self, request):

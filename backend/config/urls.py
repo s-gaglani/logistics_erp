@@ -1,5 +1,8 @@
-from django.urls import path
+from django.urls import include, path
 
 from config.health import DatabaseHealth
 
-urlpatterns = [path("health/", DatabaseHealth.as_view(), name="database-health")]
+urlpatterns = [
+    path("health/", DatabaseHealth.as_view(), name="database-health"),
+    path("api/v1/", include("apps.accounts.urls")),
+]
