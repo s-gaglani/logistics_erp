@@ -18,7 +18,7 @@ GET /api/v1/auth/csrf/ supplies the CSRF token in a private response. POST /api/
 
 GET /api/v1/auth/session/ returns the username, active memberships, role names, permitted workspaces and current membership identifier. POST /api/v1/auth/company/ validates membership_id against the authenticated user's active memberships before selecting it and rotating the session key. POST /api/v1/auth/logout/ flushes the session.
 
-GET /api/v1/company/ returns only the active company's identifier and name. GET /api/v1/workspaces/{workspace}/ checks the corresponding workspace permission. Membership and company activation and role grants are reloaded for every request. Revocation therefore applies on the next request. Company selection affects the browser session across tabs. The frontend reloads on a switch or logout and rechecks access on window focus.
+GET /api/v1/company/ returns only the active company's identifier and name. GET /api/v1/workspaces/{workspace}/ checks the corresponding workspace permission. Membership and company activation and role grants are reloaded for every request. Revocation therefore applies on the next request. Company selection affects the browser session across tabs. The frontend reloads on a switch or logout. On window focus it rechecks access quietly and remounts the page content only if the company or permissions changed, or shows sign-in if the session ended.
 
 Errors use HTTP 400 for invalid input, 401 for missing or invalid authentication, 403 for CSRF or missing permissions, 404 for unavailable membership/workspace, and 429 with Retry-After for rate limiting. Serializer validation errors use field keys. Private responses use Cache-Control no-store. Frontend navigation never provides authorization.
 

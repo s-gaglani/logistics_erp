@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { setTheme, signOut } from "./helpers";
 
 for (const colorScheme of ["light", "dark"] as const) {
   test(`company access in ${colorScheme} mode`, async ({ page }) => {
@@ -23,11 +24,11 @@ for (const colorScheme of ["light", "dark"] as const) {
     await expect(page.getByRole("heading", { name: "Beta Transport", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Fleet", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Operations and dispatch" })).toHaveCount(0);
-    await page.getByRole("combobox", { name: "Theme", exact: true }).selectOption("dark");
+    await setTheme(page, "dark");
     await page.reload();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
-    await page.getByRole("button", { name: "Sign out" }).click();
+    await signOut(page);
     await expect(page.getByRole("heading", { name: "Sign in", exact: true })).toBeVisible();
     const response = await page.request.get("/api/v1/auth/session/");
     expect(response.status()).toBe(401);

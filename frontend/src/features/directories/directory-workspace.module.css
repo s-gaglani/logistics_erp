@@ -1,107 +1,379 @@
 .workspace {
-	margin-top: 1.5rem;
-	min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  min-inline-size: 0;
 }
-.navigation,
-.navigation nav,
-.actions,
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Directory tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  border-block-end: 1px solid var(--border);
+}
+
+.tab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  margin-block-end: -1px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease;
+}
+
+.tab:hover {
+  background: var(--surface-hover);
+  color: var(--foreground);
+}
+
+.tab[aria-pressed="true"] {
+  border-block-end-color: var(--primary);
+  color: var(--primary-text);
+}
+
+/* ---------- Directory card ---------- */
+.directory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.25rem 0;
+}
+
+.head,
+.messages,
 .filters {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 0.75rem;
+  padding-inline: 1.25rem;
 }
-.navigation {
-	justify-content: space-between;
-	padding-bottom: 1rem;
-	border-bottom: 1px solid var(--border);
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
 }
-.navigation button[aria-pressed="true"] {
-	color: var(--on-primary);
-	background: var(--primary);
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-.actions {
-	margin-block: 1rem;
+
+.title:focus {
+  outline: none;
 }
-.actions h2 {
-	flex: 1;
-	font-size: 1.25rem;
-	margin: 0;
+
+.subtitle {
+  margin-block-start: 0.125rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
-.muted {
-	color: var(--muted);
-	font-size: 0.875rem;
+
+.messages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
 }
-.error {
-	color: var(--danger);
+
+.messages:empty {
+  display: none;
 }
+
+/* ---------- Form ---------- */
 .form {
-	padding: 1.25rem;
-	border: 1px solid var(--border);
-	border-radius: 0.5rem;
-	background: var(--surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-inline: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  animation: var(--enter);
 }
-.form h3 {
-	margin-top: 0;
+
+.formHead {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
-.form fieldset {
-	border: 0;
-	padding: 0;
-	margin: 0;
-	min-width: 0;
+
+.formTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
 }
-.grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-	gap: 1rem;
+
+.formBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-.workspace label {
-	display: block;
-	font-size: 0.875rem;
+
+.formFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--border);
 }
-.workspace input:not([type="checkbox"]),
-.workspace select {
-	display: block;
-	width: 100%;
-	min-height: 2.75rem;
-	padding: 0.625rem;
-	margin-top: 0.375rem;
-	color: var(--foreground);
-	background: var(--surface);
-	border: 1px solid var(--control-border);
-	border-radius: 0.375rem;
-	font: inherit;
+
+.formStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  color: var(--muted);
+  font-size: 0.8125rem;
 }
-.workspace .checkbox {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	margin-top: 1rem;
+
+.unsaved {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--warning);
+  font-weight: 600;
 }
+
+.unsaved::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ---------- Filters ---------- */
 .filters {
-	align-items: end;
-	margin-block: 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 0.75rem 1rem;
 }
-.filters label:first-child {
-	flex: 1 1 16rem;
+
+@media (min-width: 48rem) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr) 12rem auto;
+  }
 }
+
+.searchCell {
+  min-inline-size: 0;
+}
+
+.filterActions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.progress {
+  block-size: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+  animation: indeterminate 1.2s linear infinite;
+}
+
+@keyframes indeterminate {
+  from {
+    background-position: -40% 0;
+  }
+
+  to {
+    background-position: 140% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress {
+    background: var(--primary);
+    opacity: 0.35;
+    animation: none;
+  }
+}
+
+.skeletonRows {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0 1.25rem 1.25rem;
+}
+
+/* ---------- Table ---------- */
+/* Positioned so absolutely placed screen-reader text is clipped with the table. */
 .tableWrap {
-	overflow-x: auto;
+  position: relative;
+  overflow-x: auto;
 }
-.workspace table {
-	width: 100%;
-	border-collapse: collapse;
-	text-align: left;
-	font-size: 0.875rem;
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: start;
 }
-.workspace th,
-.workspace td {
-	padding: 0.75rem;
-	border-bottom: 1px solid var(--border);
-	overflow-wrap: anywhere;
+
+.table th {
+  padding: 0.625rem 1rem;
+  border-block: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: start;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
-.workspace caption {
-	color: var(--muted);
-	text-align: left;
-	padding-block: 0.5rem;
+
+.table td {
+  padding: 0.75rem 1rem;
+  border-block-end: 1px solid var(--border);
+  overflow-wrap: break-word;
+  vertical-align: middle;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-inline-start: 1.25rem;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-inline-end: 1.25rem;
+}
+
+.table tbody tr {
+  transition: background-color var(--dur-fast) ease;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-muted);
+}
+
+.code {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.contact {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.contact .muted {
+  font-size: 0.8125rem;
+}
+
+.editLabel {
+  display: inline;
+}
+
+.actionCol {
+  inline-size: 1%;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.emptyCell {
+  padding: 0;
+}
+
+.table tbody tr:has(.emptyCell):hover {
+  background: transparent;
+}
+
+/* Lower-priority columns give way before the table needs to scroll. */
+@media (max-width: 47.99rem) {
+  .secondary {
+    display: none;
+  }
+
+  .table th,
+  .table td {
+    padding-inline: 0.5rem;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .editLabel {
+    display: none;
+  }
+
+  .stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.75rem), 1fr));
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 63.99rem) {
+  .wide {
+    display: none;
+  }
+}
+
+/* ---------- Pagination ---------- */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
+}
+
+.range {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.pageOf {
+  white-space: nowrap;
+}
+
+.pagerActions {
+  display: flex;
+  gap: 0.5rem;
 }

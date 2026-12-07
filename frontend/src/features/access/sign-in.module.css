@@ -1,0 +1,165 @@
+.screen {
+  display: grid;
+  min-block-size: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 60rem) {
+  .screen {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+/* Intro panel: desktop only. It repeats nothing the form needs. */
+.intro {
+  position: relative;
+  display: none;
+  overflow: hidden;
+  flex-direction: column;
+  padding: 2.5rem clamp(2rem, 5vw, 4.5rem) 6rem;
+  border-inline-end: 1px solid var(--border);
+  background:
+    radial-gradient(60rem 30rem at 0% 0%, var(--primary-soft), transparent 70%),
+    var(--surface);
+}
+
+@media (min-width: 60rem) {
+  .intro {
+    display: flex;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pitch {
+  position: relative;
+  z-index: 1;
+  max-inline-size: 30rem;
+  margin-block: auto;
+}
+
+.eyebrow {
+  margin-block-end: 0.75rem;
+  color: var(--primary-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headline {
+  font-size: clamp(2rem, 3.4vw, 2.875rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.points {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: 0.875rem;
+}
+
+.pointIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.pointTitle {
+  font-weight: 600;
+}
+
+.pointText {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* Decorative route line. Purely visual; hidden from assistive technology. */
+.route {
+  position: absolute;
+  inset-inline: -4rem;
+  inset-block-end: -4.5rem;
+  block-size: 9rem;
+  border-block-start: 2px dashed var(--border-hover);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  opacity: 0.7;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 5rem clamp(1rem, 5vw, 3rem) 3rem;
+}
+
+.theme {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: clamp(1rem, 3vw, 2rem);
+}
+
+.card {
+  inline-size: min(100%, 26rem);
+  animation: var(--enter);
+}
+
+.mobileBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-block-end: 2rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+@media (min-width: 60rem) {
+  .mobileBrand {
+    display: none;
+  }
+}
+
+.title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.lead {
+  margin-block-start: 0.375rem;
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  gap: 1.125rem;
+  margin-block: 1.75rem 1.5rem;
+}
+
+.help {
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}

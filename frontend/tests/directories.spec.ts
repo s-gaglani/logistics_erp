@@ -1,13 +1,5 @@
-import { expect, test, type Page } from "@playwright/test";
-
-async function signIn(page: Page, username = "browser-admin") {
-	const password = process.env.E2E_PASSWORD;
-	if (!password) throw new Error("Set E2E_PASSWORD for isolated fixtures.");
-	await page.goto("/");
-	await page.getByLabel("Username", { exact: true }).fill(username);
-	await page.getByLabel("Password", { exact: true }).fill(password);
-	await page.getByRole("button", { name: "Sign in", exact: true }).click();
-}
+import { expect, test } from "@playwright/test";
+import { setTheme, signIn } from "./helpers";
 
 for (const item of [
 	{
@@ -39,7 +31,7 @@ for (const item of [
 		page,
 	}) => {
 		await signIn(page);
-		await page.getByLabel("Theme").selectOption(item.theme);
+		await setTheme(page, item.theme as "light" | "dark");
 		await page.getByRole("link", { name: item.workspace, exact: true }).click();
 		await page
 			.getByRole("navigation", { name: "Directories", exact: true })
@@ -232,9 +224,7 @@ test("directory recovers from load failure and retains conflicting edits", async
 	).toContainText("This record changed. Reload before saving.");
 	await expect(page.getByLabel("Customer name")).toHaveValue("My unsaved edit");
 	page.once("dialog", (dialog) => dialog.accept());
-	await page
-		.getByRole("button", { name: "All workspaces", exact: true })
-		.click();
+	await page.getByRole("link", { name: "All workspaces", exact: true }).click();
 	await expect(
 		page.getByRole("link", { name: "Operations and dispatch", exact: true }),
 	).toBeVisible();

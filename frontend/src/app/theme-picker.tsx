@@ -1,44 +1,63 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
+import { Icon, type IconName } from "../components/icons";
+import styles from "./theme-picker.module.css";
 import { themeStorageKey } from "./theme";
 
-export function ThemePicker() {
-  const selectRef = useRef<HTMLSelectElement>(null);
+type Preference = "system" | "light" | "dark";
+const icons: Record<Preference, IconName> = {
+	system: "monitor",
+	light: "sun",
+	dark: "moon",
+};
 
-  useEffect(() => {
-    const select = selectRef.current;
-    if (select) {
-      select.value = document.documentElement.dataset.theme ?? "system";
-    }
-  }, []);
+/**
+ * Theme preference control. "system" removes the explicit attribute so the
+ * operating-system preference applies; the inline script in the root layout
+ * restores explicit choices before first paint.
+ */
+export function ThemePicker({ layout = "inline" }: { layout?: "inline" | "row" }) {
+	const [preference, setPreference] = useState<Preference>("system");
 
-  function changeTheme(preference: string) {
-    if (preference === "system") {
-      delete document.documentElement.dataset.theme;
-    } else {
-      document.documentElement.dataset.theme = preference;
-    }
+	useEffect(() => {
+		const stored = document.documentElement.dataset.theme;
+		setPreference(stored === "light" || stored === "dark" ? stored : "system");
+	}, []);
 
-    try {
-      localStorage.setItem(themeStorageKey, preference);
-    } catch {
-      // The current page can still apply the preference when storage is blocked.
-    }
-  }
+	function changeTheme(next: Preference) {
+		setPreference(next);
+		if (next === "system") {
+			delete document.documentElement.dataset.theme;
+		} else {
+			document.documentElement.dataset.theme = next;
+		}
 
-  return (
-    <label className="theme-picker">
-      Theme
-      <select
-        defaultValue="system"
-        onChange={(event) => changeTheme(event.currentTarget.value)}
-        ref={selectRef}
-      >
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </label>
-  );
+		try {
+			localStorage.setItem(themeStorageKey, next);
+		} catch {
+			// The current page can still apply the preference when storage is blocked.
+		}
+	}
+
+	return (
+		<div className={layout === "row" ? styles.row : styles.inline}>
+			<label htmlFor="theme-preference" className={styles.label}>
+				Theme
+			</label>
+			<div className={styles.control}>
+				<Icon name={icons[preference]} size={16} />
+				<select
+					id="theme-preference"
+					className={styles.select}
+					value={preference}
+					onChange={(event) => changeTheme(event.currentTarget.value as Preference)}
+				>
+					<option value="system">System</option>
+					<option value="light">Light</option>
+					<option value="dark">Dark</option>
+				</select>
+			</div>
+		</div>
+	);
 }

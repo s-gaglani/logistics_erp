@@ -1,5 +1,5 @@
-import { AccessPortal } from "../features/access/access-portal";
+import { Launcher } from "../features/access/launcher";
 
 export default function Home() {
-  return <AccessPortal />;
+  return <Launcher />;
 }

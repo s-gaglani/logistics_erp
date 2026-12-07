@@ -1,12 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { e2ePassword, signIn } from "./helpers";
 
 test("administrator manages company users", async ({ page }) => {
-	const password = process.env.E2E_PASSWORD;
-	if (!password) throw new Error("Set E2E_PASSWORD for isolated fixtures.");
-	await page.goto("/");
-	await page.getByLabel("Username", { exact: true }).fill("browser-admin");
-	await page.getByLabel("Password", { exact: true }).fill(password);
-	await page.getByRole("button", { name: "Sign in", exact: true }).click();
+	await signIn(page);
 	await page.getByRole("link", { name: "Company administration" }).click();
 	await expect(
 		page.getByRole("heading", { name: "Company users" }),
@@ -25,7 +21,7 @@ test("administrator manages company users", async ({ page }) => {
 	const username = `test-member-${Date.now()}`;
 	await page.getByRole("button", { name: "Add user", exact: true }).click();
 	await page.getByLabel("Username", { exact: true }).fill(username);
-	await page.getByLabel("Initial password").fill(password);
+	await page.getByLabel("Initial password").fill(e2ePassword());
 	await page.getByRole("button", { name: "Save changes" }).click();
 	await expect(
 		page.getByRole("row").filter({ hasText: username }),

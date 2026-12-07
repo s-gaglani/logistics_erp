@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ThemePicker } from "./theme-picker";
+import { PortalShell } from "../features/access/shell";
 import { restoreThemeScript } from "./theme";
 import "./globals.css";
 
@@ -17,13 +17,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: restoreThemeScript }} />
       </head>
       <body>
-        <header className="site-header">
-          <div className="header-content">
-            <span className="brand">Logistics ERP</span>
-            <ThemePicker />
-          </div>
-        </header>
-        {children}
+        <PortalShell>{children}</PortalShell>
       </body>
     </html>
   );

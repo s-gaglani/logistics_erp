@@ -29,3 +29,9 @@ See [the access contract](../technical/ACCESS.md) for implementation choices, en
 The next development increment adds company-scoped customer, vehicle and driver master records using the existing approved access architecture. Dispatchers manage customers and read fleet records; fleet managers manage vehicles/drivers; company administrators manage all three. Driver records are independent of login accounts.
 
 Identifiers are operator-assigned and unique within each company/directory, including archived records. Archive/restore replaces hard deletion. Version checks and the existing company lock protect edits. Contact values are excluded from audit metadata. These are directory implementation choices, not approval of dispatch, licensing, capacity or finance rules. See [the directory contract](../technical/DIRECTORIES.md).
+
+## Interface redesign implementation choices - 7 December 2026
+
+The existing screens were redesigned from the concept images in the product reference document without new dependencies or services. One persistent client shell in the root layout owns the Django session and the header and sidebar. Workspace navigation shows only what backend membership grants; Django still authorizes every request. Launcher and directory summaries use counts from the existing company-scoped list endpoints, and a count that fails to load is omitted rather than estimated. Native CSS tokens, CSS Modules and inline SVG icons implement the design system. See [the interface design system](../design/UI_SYSTEM.md).
+
+This is a presentation change. It adds no workspace, permission, business rule or API. Tailwind/shadcn, Motion and TanStack Query from the proposal list remain unadopted.

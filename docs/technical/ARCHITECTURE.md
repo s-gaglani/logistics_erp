@@ -10,7 +10,7 @@ Business APIs use the versioned /api/v1/ prefix. Contracts are documented in Ope
 
 ## UI foundation
 
-The responsive shell uses semantic CSS color tokens and a native theme control. Theme follows the system by default and persists when the user picks light or dark. The theme script restores the preference before rendering. The access screen shows pending states while checking the session or changing company. CSS honors reduced-motion preferences. Workspace navigation follows backend membership and permissions.
+The responsive shell uses semantic CSS color tokens and a native theme control in the account menu. Theme follows the system by default and persists when the user picks light or dark. The theme script restores the preference before rendering. One persistent client shell owns the Django session and the header and sidebar, so navigation between workspaces keeps the chrome mounted. Skeletons match the final layout, and CSS honors reduced-motion preferences. Workspace navigation follows backend membership and permissions. See [the interface design system](../design/UI_SYSTEM.md).
 
 ## Verification strategy
 

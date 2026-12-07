@@ -65,13 +65,15 @@ npm.cmd run typecheck
 npm.cmd run build
 ```
 
-See [the pilot scope](docs/product/PILOT.md), [foundation architecture](docs/technical/ARCHITECTURE.md), [decisions](docs/planning/DECISIONS.md), and [current status](docs/planning/CURRENT_STATUS.md).
+See [the pilot scope](docs/product/PILOT.md), [foundation architecture](docs/technical/ARCHITECTURE.md), [interface design system](docs/design/UI_SYSTEM.md), [decisions](docs/planning/DECISIONS.md), and [current status](docs/planning/CURRENT_STATUS.md).
 
 ## Browser verification
 
 GitHub Actions runs backend, migration, frontend and Playwright checks on develop pushes and pull requests. The browser fixture requires an isolated database named test_logistics_e2e and a generated E2E_PASSWORD environment variable shared between backend and frontend test processes.
 
-After migrating that test database, run uv run --locked python -m tests.seed_browser from backend. Start Django and Next.js against it, then run npm.cmd run test:e2e from frontend. Install Chromium with npx playwright install chromium, or set E2E_CHANNEL=chrome to use installed Chrome. The browser suite exercises light/dark preferences, keyboard sign-in, narrow layouts, company switching, forbidden URLs and logout. Production cookies require HTTPS. DJANGO_DEBUG=1 enables local HTTP cookies.
+After migrating that test database, run uv run --locked python -m tests.seed_browser from backend. Start Django and Next.js against it, then run npm.cmd run test:e2e from frontend. Install Chromium with npx playwright install chromium, or set E2E_CHANNEL=chrome to use installed Chrome. The browser suite exercises light/dark preferences, keyboard sign-in, narrow layouts, company switching, forbidden URLs, logout, workspace cards with real counts, sidebar and mobile-drawer navigation, unsaved-change prompts and reduced motion. Theme and sign-out are in the account menu at the top right.
+
+Django limits sign-ins to 10 per username per 15 minutes, successful ones included. Tests that are not about signing in reuse one real sign-in per user (`signInReusingSession` in `frontend/tests/helpers.ts`). When you re-run the suite repeatedly against the same isolated database, wait 15 minutes or clear the `accounts_loginbucket` table in that database first. Production cookies require HTTPS. DJANGO_DEBUG=1 enables local HTTP cookies.
 
 ## Account operations
 
