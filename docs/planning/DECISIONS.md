@@ -17,11 +17,15 @@ The user approved shared PostgreSQL tables with company-scoped membership and ro
 
 See [the access contract](../technical/ACCESS.md) for implementation choices, endpoint behavior, security controls and limitations.
 
+## Booking API implementation - 8 December 2026
+
+The user authorized starting the booking and shipment confirmation slice. A draft order captures one consignment. Confirmation freezes the booking details and creates one shipment. Existing company administrator and dispatcher roles receive explicit booking permissions. The user selected the draft workflow from page 21 of the UI visual spec. Only the customer is required to save a draft. Both addresses and all cargo fields are required to confirm it. Allocation, pickup and delivery rules await approval. See the [booking API contract](../technical/BOOKINGS.md).
+
 ## Pending approval
 
 | Decision | Proposal to evaluate |
 | --- | --- |
-| Pilot workflow | Confirm the trip and shipment relationship, allocation and exception rules, and minimum proof of delivery. |
+| Pilot workflow | Review the [road-transport pilot proposal](../product/PILOT.md) with the operator and approve trip grouping, allocation, exception handling and delivery evidence before implementing those stages. |
 | External services | Evaluate free options only when maps, GPS, email or hosting are in scope. Review quotas, terms and data handling before choosing a provider. |
 
 ## Operational directory implementation choices - 7 December 2026

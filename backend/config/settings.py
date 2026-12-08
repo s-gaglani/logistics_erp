@@ -16,6 +16,8 @@ INSTALLED_APPS = [
     "apps.customers",
     "apps.fleet",
     "apps.drivers",
+    "apps.orders",
+    "apps.shipments",
 ]
 AUTH_USER_MODEL = "accounts.User"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

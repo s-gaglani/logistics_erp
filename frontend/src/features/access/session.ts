@@ -24,6 +24,6 @@ export function describeRoles(roles: string[]) {
 
 /** Extracts the workspace id from /workspaces/<id>/ paths; null elsewhere. */
 export function workspaceIdFromPath(pathname: string | null) {
-	const match = pathname?.match(/^\/workspaces\/([^/]+)\/?$/);
+	const match = pathname?.match(/^\/workspaces\/([^/]+)(?:\/|$)/);
 	return match ? decodeURIComponent(match[1]) : null;
 }

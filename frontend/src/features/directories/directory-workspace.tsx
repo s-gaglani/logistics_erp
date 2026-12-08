@@ -8,6 +8,8 @@ import {
 	useRef,
 	useState,
 } from "react";
+import Link from "next/link";
+import { bookingPath } from "../bookings/data";
 import { Icon } from "../../components/icons";
 import {
 	Badge,
@@ -151,6 +153,12 @@ export function DirectoryWorkspace({
 						{directories[item].title}
 					</button>
 				))}
+                {workspace === "operations" && permissions.includes("orders.read") && (
+                    <Link href={bookingPath} className={styles.tab} onNavigate={event => {
+                        if (dirtyRef.current && !window.confirm("Discard unsaved changes?")) event.preventDefault();
+                        else markDirty(false);
+                    }}>Orders &amp; bookings</Link>
+                )}
 			</nav>
 			<Directory
 				key={`${companyId}:${kind}`}

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Logistics ERP API",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "servers": [
     {
@@ -23,6 +23,355 @@
       }
     },
     "schemas": {
+      "BookingCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_company_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pickup_address": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "delivery_address": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "cargo_description": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "cargo_quantity": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "Positive decimal quantity with up to seven integer digits and three decimal places.",
+                "nullable": true
+              },
+              {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 9999999.999,
+                "multipleOf": 0.001
+              }
+            ]
+          },
+          "cargo_unit": {
+            "type": "string",
+            "maxLength": 32
+          }
+        },
+        "required": [
+          "expected_company_id",
+          "customer_id"
+        ]
+      },
+      "BookingUpdate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_company_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pickup_address": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "delivery_address": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "cargo_description": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "cargo_quantity": {
+            "oneOf": [
+              {
+                "type": "string",
+                "description": "Positive decimal quantity with up to seven integer digits and three decimal places.",
+                "nullable": true
+              },
+              {
+                "type": "number",
+                "minimum": 0.001,
+                "maximum": 9999999.999,
+                "multipleOf": 0.001
+              }
+            ]
+          },
+          "cargo_unit": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "expected_company_id",
+          "customer_id",
+          "version"
+        ]
+      },
+      "BookingCancel": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_company_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "expected_company_id",
+          "version"
+        ]
+      },
+      "BookingConfirm": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "expected_company_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "operation_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "expected_company_id",
+          "version",
+          "operation_id"
+        ]
+      },
+      "BookingConfirmationReceipt": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "shipment_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "confirmed_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "company_id",
+          "order_id",
+          "shipment_id",
+          "version",
+          "confirmed_at"
+        ]
+      },
+      "BookingShipment": {
+        "type": "object",
+        "nullable": true,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "awaiting_dispatch",
+              "cancelled"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "created_at"
+        ]
+      },
+      "BookingRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "company_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customer_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "customer_code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "customer_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "cargo_description": {
+            "type": "string",
+            "maxLength": 240
+          },
+          "cargo_quantity": {
+            "type": "string",
+            "description": "Positive decimal quantity with up to seven integer digits and three decimal places.",
+            "nullable": true
+          },
+          "cargo_unit": {
+            "type": "string",
+            "maxLength": 32
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "confirmed",
+              "cancelled"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "shipment": {
+            "$ref": "#/components/schemas/BookingShipment"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "company_id",
+          "customer_id",
+          "customer_code",
+          "customer_name",
+          "cargo_description",
+          "cargo_quantity",
+          "cargo_unit",
+          "status",
+          "version",
+          "shipment",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "BookingDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BookingRow"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "customer_active": {
+                "type": "boolean"
+              },
+              "pickup_address": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "delivery_address": {
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "required": [
+              "customer_active",
+              "pickup_address",
+              "delivery_address"
+            ]
+          }
+        ]
+      },
+      "BookingPage": {
+        "type": "object",
+        "properties": {
+          "company_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "next": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri"
+          },
+          "previous": {
+            "type": "string",
+            "nullable": true,
+            "format": "uri"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookingRow"
+            }
+          }
+        },
+        "required": [
+          "company_id",
+          "count",
+          "next",
+          "previous",
+          "results"
+        ]
+      },
       "Customer": {
         "type": "object",
         "properties": {
@@ -779,6 +1128,335 @@
     }
   },
   "paths": {
+    "/orders/": {
+      "get": {
+        "summary": "List bookings",
+        "description": "Requires orders.read. Returns twenty rows per page, newest first, without pickup or delivery addresses.",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "description": "Filter by customer name or code, cargo description, or full booking UUID."
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "draft",
+                "confirmed",
+                "cancelled"
+              ],
+              "default": "all"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated company bookings",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid filter"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Action denied by membership, role or CSRF policy"
+          },
+          "404": {
+            "description": "Page unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a draft booking",
+        "description": "Requires orders.manage and an active customer from the current company.",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unavailable customer"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Action denied by membership, role or CSRF policy"
+          },
+          "409": {
+            "description": "Company, record version, operation ID or lifecycle conflict"
+          }
+        }
+      }
+    },
+    "/orders/{order_id}/": {
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "summary": "Read a booking and its shipment",
+        "description": "Requires orders.read.",
+        "responses": {
+          "200": {
+            "description": "Booking detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Action denied by membership, role or CSRF policy"
+          },
+          "404": {
+            "description": "Booking unavailable in the active company"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Edit a draft booking",
+        "description": "Requires orders.manage and the current version. Omitted consignment fields retain their saved values.",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unavailable customer"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Action denied by membership, role or CSRF policy"
+          },
+          "404": {
+            "description": "Booking unavailable in the active company"
+          },
+          "409": {
+            "description": "Company, record version, operation ID or lifecycle conflict"
+          }
+        }
+      }
+    },
+    "/orders/{order_id}/confirm/": {
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Confirm a booking and create its shipment",
+        "description": "Requires orders.confirm and an active customer and complete pickup, delivery and cargo details. Retry with the same operation_id and original version to receive the original confirmation receipt.",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingConfirm"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingConfirmationReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Field errors for missing confirmation details, an unavailable customer or invalid input."
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Action denied by membership, role or CSRF policy"
+          },
+          "404": {
+            "description": "Booking unavailable in the active company"
+          },
+          "409": {
+            "description": "Company, record version, operation ID or lifecycle conflict"
+          }
+        }
+      }
+    },
+    "/orders/{order_id}/cancel/": {
+      "parameters": [
+        {
+          "name": "order_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "summary": "Cancel a booking",
+        "description": "Requires orders.cancel and the current version. Cancels an attached awaiting-dispatch shipment in the same transaction.",
+        "parameters": [
+          {
+            "name": "X-CSRFToken",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingCancel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookingDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or unavailable customer"
+          },
+          "401": {
+            "description": "Authentication required"
+          },
+          "403": {
+            "description": "Action denied by membership, role or CSRF policy"
+          },
+          "404": {
+            "description": "Booking unavailable in the active company"
+          },
+          "409": {
+            "description": "Company, record version, operation ID or lifecycle conflict"
+          }
+        }
+      }
+    },
     "/customers/": {
       "get": {
         "summary": "List company customers",

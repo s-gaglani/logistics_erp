@@ -10,7 +10,26 @@ Django owns session sign-in, company selection, company-scoped permissions and o
 - Data protection: company-derived ownership, CSRF, scoped object lookups, case-insensitive company-specific identifiers, optimistic versions, serialized writes and audit metadata without contact values.
 - Forms: inline validation, submission guards, pending/error/empty states, unsaved-change confirmation and conflict feedback.
 
-### Interface redesign (this increment)
+### Booking and shipment API
+
+Draft booking creation, editing, confirmation and cancellation are available to company administrators and dispatchers through Django. Confirmation freezes the order details and creates one awaiting-dispatch shipment. The [booking API contract](../technical/BOOKINGS.md) covers company scope, idempotent confirmation and migrations. The API accepts customer-only drafts and reports missing address and cargo fields at confirmation. The Operations workspace now provides booking list, new draft, edit and detail screens, including permission checks, conflict recovery and the resulting shipment. The UI uses full booking UUIDs for reference search and reads route details from the detail endpoint.
+
+#### Booking frontend verification
+
+Frontend lint, TypeScript and the Next.js production build passed. All 20 Playwright tests passed in Chrome against isolated PostgreSQL 18 and Django. Booking cases covered a customer-only draft, missing confirmation fields, two-tab edit conflicts, retry after a lost confirmation response, cancellation, search, request failure recovery and denied direct access. Visual review covered the desktop form and the confirmed shipment detail at 360 px in dark mode. Staging and other browsers remain unverified.
+
+#### Customer-only draft verification
+
+Ruff lint and format, Django system checks, migration drift checks and all 80 Django tests passed on isolated PostgreSQL 18. Applying orders.0002 to the previous schema preserved a synthetic confirmed booking and its shipment.
+
+#### Initial booking API verification on 8 December 2026
+
+- PASS — Ruff lint and format, Django system check, migration drift, both additive migrations and all 78 Django tests on isolated PostgreSQL 18.
+- PASS — Frontend lint, TypeScript, production build and all 17 existing Chrome Playwright tests against the isolated database.
+- PASS — OpenAPI references, six Django actions, eight serializer schemas, documentation links and `git diff --check`. A limited credential-pattern scan found no matches.
+- NOT RUN — Booking-screen browser tests and staging verification. The booking interface awaits implementation.
+
+### Interface redesign
 
 A presentation-only redesign of the existing screens, based on the concept images in the product reference document. No backend, API, permission or dependency changes. See [the interface design system](../design/UI_SYSTEM.md).
 
@@ -48,10 +67,10 @@ Earlier backend files are unchanged: backend/apps/customers/, fleet/ and drivers
 
 No paid services, API keys or new dependencies were introduced. New accounts still use administrator-set initial passwords; existing-account invitations and self-service recovery remain pending. Driver directory records do not create login accounts.
 
-Launcher and directory summary tiles show active-record counts only; they are not operational KPIs. No shipment, trip, delivery, tracking or financial figure exists, and none is shown. The sign-in form uses the browser's required-field validation rather than the inline messages used elsewhere. On narrow screens the directory tables hide contact and update-time columns. The browser suite is bound by Django's login limit of 10 sign-ins per user per 15 minutes (see README).
+Launcher and directory summary tiles show active-record counts only; they are not operational KPIs. Shipment, trip, delivery, tracking and financial metrics remain future work. The sign-in form uses the browser's required-field validation rather than the inline messages used elsewhere. On narrow screens the directory tables hide contact and update-time columns. The browser suite is bound by Django's login limit of 10 sign-ins per user per 15 minutes (see README).
 
-Directory activation is not vehicle compliance or driver licensing verification. Capacity, documents/expiry, customer addresses, branch boundaries and allocation rules remain future increments. No booking, trip, shipment, delivery or financial lifecycle is implemented.
+Directory activation is not vehicle compliance or driver licensing verification. Capacity, documents/expiry, customer addresses, branch boundaries and allocation rules remain future increments. Booking and shipment confirmation are available through the API. Trip planning, dispatch, delivery and financial lifecycles are future increments.
 
 ## Next milestone
 
-Define the booking and dispatch workflow before implementing transitions: shipment-to-trip relationships, multi-stop/split shipments, allocation overlaps and capacity/document prerequisites, cancellation/reassignment, failed delivery and required proof of delivery. Keep accounting, live tracking and portals out of that increment until their requirements are agreed. New workspaces should follow the "Adding a workspace" steps in the design system document.
+The [road-transport pilot proposal](../product/PILOT.md) defines the manual booking-to-delivery workflow for operator review. Pilot grouping, allocation, exception handling and delivery evidence await approval. The first slice adds the order and shipment confirmation API. The booking screens now use the API. Trip allocation, pickup and delivery follow approval of the remaining pilot rules. Accounting, live tracking and portals remain later milestones. For future workspaces, follow the "Adding a workspace" steps in the design system document.

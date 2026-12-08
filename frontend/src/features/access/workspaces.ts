@@ -28,8 +28,8 @@ export const workspaceMeta: Record<string, WorkspaceMeta> = {
 	operations: {
 		icon: "route",
 		tone: "primary",
-		description: "Keep customer, vehicle and driver records ready for dispatch.",
-		summary: "Maintain the customer, vehicle and driver records your team works from.",
+		description: "Manage customer bookings and prepare shipments for dispatch.",
+		summary: "Manage bookings and the customer, vehicle and driver records your team works from.",
 		shortcuts: [
 			{ key: "customers", label: "Customers", permission: "customers.read" },
 			{ key: "vehicles", label: "Vehicles", permission: "vehicles.read" },
