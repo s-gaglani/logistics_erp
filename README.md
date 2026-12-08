@@ -79,6 +79,13 @@ Django limits sign-ins to 10 per username per 15 minutes, successful ones includ
 
 Run bootstrap_company once per new company and first administrator. It prompts for a validated password and creates the records atomically. The command reports duplicate usernames and company slugs. Password recovery is currently operator-assisted through Django's changepassword command. Schedule clear_access_expiry to clear expired login buckets and sessions.
 
+### Demo data
+
+After `migrate`, `uv run --locked python manage.py seed_demo_data --company-slug demo-roadways --admin-username demo-admin` creates a "Demo Roadways" sample company: a company administrator, a dispatcher and a fleet manager, 6 customers, 4 vehicles, 4 drivers and 5 bookings covering a customer-only draft, a draft ready to confirm, a confirmed booking with an Awaiting dispatch shipment, a cancelled draft and a booking cancelled after confirmation (its shipment is retained as Cancelled). Records are written through the application services, so versions and audit events are generated normally. All names are fictional and contacts use example.com.
+
+The command prompts privately for the administrator's password only when that account is first created. The dispatcher (`demo-dispatcher`) and fleet manager (`demo-fleet-manager`) get unusable passwords until you set one, for example with Django's changepassword command. No platform or Django superuser privileges are granted. The seed is atomic and safe to rerun: existing records, edits and passwords are left unchanged, and it stops without writing if the company slug or a username already belongs to data it did not create.
+
+
 Review [the access contract](docs/technical/ACCESS.md) before deployment. Hosting, proxy client identity, automated recovery and existing-account invitations remain future work.
 
 ## Company administration
